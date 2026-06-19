@@ -1,0 +1,623 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Expanded:wght@600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  --graphite: #2b2a28;
+  --bone: #f2efe9;
+  --sage: #7c8a6e;
+  --brass: #c9a227;
+  --line: rgba(242, 239, 233, 0.16);
+  --line-dark: rgba(43, 42, 40, 0.12);
+  --max-width: 1200px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bone);
+  color: var(--graphite);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.mono {
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.display {
+  font-family: 'Archivo Expanded', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bone);
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+}
+
+.navbar-logo {
+  font-family: 'Archivo Expanded', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.06em;
+}
+
+.navbar-logo span {
+  color: var(--sage);
+}
+
+.cart-icon-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--graphite);
+  color: var(--bone);
+  border: none;
+  border-radius: 2px;
+  padding: 10px 16px;
+  font-size: 13px;
+}
+
+.cart-count {
+  font-family: 'IBM Plex Mono', monospace;
+  background: var(--brass);
+  color: var(--graphite);
+  border-radius: 999px;
+  min-width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  padding: 0 5px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  border-bottom: 1px solid var(--line-dark);
+  padding: 72px 0 56px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero-eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--sage);
+  letter-spacing: 0.12em;
+  margin-bottom: 18px;
+  display: block;
+}
+
+.hero h1 {
+  font-family: 'Archivo Expanded', sans-serif;
+  text-transform: uppercase;
+  font-size: clamp(40px, 6vw, 68px);
+  line-height: 0.98;
+  margin: 0 0 22px;
+}
+
+.hero p {
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 420px;
+  color: rgba(43, 42, 40, 0.75);
+  margin-bottom: 28px;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--graphite);
+  color: var(--bone);
+  padding: 14px 26px;
+  border-radius: 2px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  border: none;
+}
+
+.hero-panel {
+  background: var(--graphite);
+  color: var(--bone);
+  border-radius: 4px;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-panel img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  border-radius: 2px;
+  filter: grayscale(15%);
+}
+
+.hero-panel-tag {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: rgba(242, 239, 233, 0.7);
+}
+
+/* ---------- Section heading ---------- */
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 64px 0 28px;
+  border-bottom: 1px solid var(--line-dark);
+  padding-bottom: 14px;
+}
+
+.section-heading h2 {
+  font-family: 'Archivo Expanded', sans-serif;
+  text-transform: uppercase;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+.section-heading span {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: rgba(43, 42, 40, 0.5);
+}
+
+/* ---------- Product grid / index cards ---------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--line-dark);
+  border: 1px solid var(--line-dark);
+  margin-bottom: 72px;
+}
+
+.product-card {
+  background: var(--bone);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  transition: background 0.15s ease;
+}
+
+.product-card:hover {
+  background: #ebe7df;
+}
+
+.product-card-img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  margin-bottom: 14px;
+  background: #ddd9cf;
+}
+
+.product-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-card-sku {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: rgba(43, 42, 40, 0.45);
+  margin-bottom: 6px;
+}
+
+.product-card-name-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.product-card-name-row h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.product-card-leader {
+  flex: 1;
+  border-bottom: 1px dotted rgba(43, 42, 40, 0.3);
+  transform: translateY(-3px);
+}
+
+.product-card-price {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* ---------- Footer banner ---------- */
+.footer-banner {
+  background: var(--sage);
+  color: var(--bone);
+  border-radius: 4px;
+  padding: 48px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 32px;
+  margin-bottom: 72px;
+}
+
+.footer-banner h3 {
+  font-family: 'Archivo Expanded', sans-serif;
+  text-transform: uppercase;
+  font-size: 30px;
+  margin: 0 0 12px;
+}
+
+.footer-banner p {
+  margin: 0 0 20px;
+  opacity: 0.9;
+  max-width: 380px;
+}
+
+.footer-banner-cta {
+  background: var(--graphite);
+  color: var(--bone);
+  border: none;
+  padding: 12px 22px;
+  border-radius: 2px;
+  font-size: 13px;
+}
+
+.footer-banner img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--line-dark);
+  padding: 32px 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: rgba(43, 42, 40, 0.55);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ---------- Product detail page ---------- */
+.product-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  padding: 56px 0 80px;
+}
+
+.product-detail-img {
+  background: #ddd9cf;
+  border-radius: 4px;
+  overflow: hidden;
+  aspect-ratio: 1/1;
+}
+
+.product-detail-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-detail-info .sku {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--sage);
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.product-detail-info h1 {
+  font-family: 'Archivo Expanded', sans-serif;
+  text-transform: uppercase;
+  font-size: 32px;
+  margin: 0 0 16px;
+}
+
+.product-detail-info .price {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 22px;
+  margin-bottom: 24px;
+}
+
+.product-detail-info .details {
+  line-height: 1.7;
+  color: rgba(43, 42, 40, 0.78);
+  margin-bottom: 32px;
+  max-width: 440px;
+}
+
+.qty-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.qty-btn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line-dark);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+}
+
+.qty-value {
+  font-family: 'IBM Plex Mono', monospace;
+  min-width: 24px;
+  text-align: center;
+}
+
+.btn-row {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 14px 24px;
+  border-radius: 2px;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--graphite);
+  color: var(--bone);
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--line-dark);
+  color: var(--graphite);
+}
+
+/* ---------- Cart drawer ---------- */
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(43, 42, 40, 0.35);
+  z-index: 50;
+}
+
+.cart-wrapper {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 420px;
+  max-width: 92vw;
+  background: var(--bone);
+  z-index: 51;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.15);
+}
+
+.cart-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 22px 24px;
+  border-bottom: 1px solid var(--line-dark);
+  background: none;
+  border-left: none;
+  border-top: none;
+  border-right: none;
+  font-size: 13px;
+  text-align: left;
+}
+
+.cart-heading .heading {
+  font-family: 'Archivo Expanded', sans-serif;
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+.cart-num-items {
+  font-family: 'IBM Plex Mono', monospace;
+  color: rgba(43, 42, 40, 0.5);
+}
+
+.cart-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 24px;
+}
+
+.empty-cart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: rgba(43, 42, 40, 0.5);
+  gap: 14px;
+  text-align: center;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.cart-item img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 2px;
+  background: #ddd9cf;
+}
+
+.cart-item-name {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+
+.cart-item-price {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  color: rgba(43, 42, 40, 0.6);
+}
+
+.cart-item-qty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.cart-item-remove {
+  background: none;
+  border: none;
+  color: rgba(43, 42, 40, 0.4);
+  font-size: 12px;
+  align-self: start;
+  padding: 0;
+}
+
+.cart-bottom {
+  border-top: 1px solid var(--line-dark);
+  padding: 20px 24px 28px;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 15px;
+  margin-bottom: 16px;
+}
+
+.checkout-btn {
+  width: 100%;
+  background: var(--graphite);
+  color: var(--bone);
+  border: none;
+  padding: 16px;
+  border-radius: 2px;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+}
+
+.checkout-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- Success page ---------- */
+.success-wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 100px 24px;
+  text-align: center;
+}
+
+.success-wrap .mark {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--sage);
+  letter-spacing: 0.1em;
+  display: block;
+  margin-bottom: 18px;
+}
+
+.success-wrap h1 {
+  font-family: 'Archivo Expanded', sans-serif;
+  text-transform: uppercase;
+  font-size: 32px;
+  margin: 0 0 16px;
+}
+
+.success-wrap p {
+  color: rgba(43, 42, 40, 0.7);
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+/* ---------- Notice banner (setup hints) ---------- */
+.setup-notice {
+  background: #2b2a28;
+  color: #f2efe9;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  text-align: center;
+  padding: 10px 16px;
+  line-height: 1.6;
+}
+
+.setup-notice a {
+  color: var(--brass);
+  text-decoration: underline;
+}
+
+@media (max-width: 880px) {
+  .hero-grid,
+  .product-detail {
+    grid-template-columns: 1fr;
+  }
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .footer-banner {
+    grid-template-columns: 1fr;
+  }
+}
